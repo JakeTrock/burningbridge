@@ -1,0 +1,35 @@
+#VRML V2.0 utf8
+# TS-1187A-B-A-B 5.1x5.1mm Low-Profile SMD Tactile Switch (1 VRML unit = 2.54mm)
+Transform {
+  scale 0.39370079 0.39370079 0.39370079
+  children [
+    Transform {
+      translation 0 0 0.45
+      children [
+        Shape {
+          appearance Appearance { material Material { diffuseColor 0.14 0.14 0.15 specularColor 0.2 0.2 0.2 shininess 0.2 } }
+          geometry Box { size 5.1 5.1 0.9 }
+        }
+      ]
+    }
+    Transform {
+      translation 0 0 0.93
+      children [
+        Shape {
+          appearance Appearance { material Material { diffuseColor 0.78 0.80 0.82 specularColor 0.9 0.9 0.9 shininess 0.7 } }
+          geometry Box { size 4.9 4.9 0.08 }
+        }
+      ]
+    }
+    Transform {
+      translation 0 0 1.20
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance Appearance { material Material { diffuseColor 0.10 0.10 0.11 specularColor 0.25 0.25 0.25 shininess 0.3 } }
+          geometry Cylinder { radius 1.25 height 0.65 }
+        }
+      ]
+    }
+  ]
+}

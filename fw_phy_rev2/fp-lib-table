@@ -1,0 +1,6 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "fw_phy_breakout_edge")(type "KiCad")(uri "${KIPRJMOD}/fw_phy_rev2.pretty")(options "")(descr "BurningBridge Rev 2 footprints"))
+  (lib (name "fw_phy_integrated")(type "KiCad")(uri "${KIPRJMOD}/fw_phy_rev2.pretty")(options "")(descr "BurningBridge Rev 2 footprints"))
+  (lib (name "fw_phy_rev2")(type "KiCad")(uri "${KIPRJMOD}/fw_phy_rev2.pretty")(options "")(descr "BurningBridge Rev 2 footprints"))
+)

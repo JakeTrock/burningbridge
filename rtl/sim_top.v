@@ -121,10 +121,22 @@ module sim_top (
     wire        fpga_irq_raw;
     reg         fpga_irq_r = 1'b0;
     reg         fpga_act_r = 1'b0;
+    reg [21:0]  act_cnt    = 22'd0;
+    wire        pkt_io_act = rx_active | tx_busy;
 
     always @(posedge pmod_sclk) begin
-        fpga_irq_r <= fpga_irq_raw;
-        fpga_act_r <= rx_active | tx_busy | lreq_busy | ~rx_empty;
+        if (!rst_n) begin
+            fpga_irq_r <= 1'b0;
+            fpga_act_r <= 1'b0;
+            act_cnt    <= 22'd0;
+        end else begin
+            fpga_irq_r <= fpga_irq_raw;
+            if (act_cnt != 22'd0)
+                act_cnt <= act_cnt - 22'd1;
+            else if (pkt_io_act)
+                act_cnt <= 22'h3F_FFFF;
+            fpga_act_r <= (act_cnt != 22'd0) ? act_cnt[21] : pkt_io_act;
+        end
     end
 
     assign phy_reset_n = rst_n & ~phy_rst_req;

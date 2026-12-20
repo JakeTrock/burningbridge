@@ -19,11 +19,15 @@
 // 3. Debug UART (J10 Pin 5)
 //    PA9  (Pin 68) = USART1_TX (115200 8N1)
 
-// 4. iCE40UP5K-SG48ITR Control & Status (Bank A)
-//    PA0  (Pin 23) = FPGA_IRQ  (Input, active-high when RX FIFO non-empty)
-//    PA1  (Pin 24) = CRESET_B  (Output open-drain/push-pull, active-low FPGA reset)
-//    PA2  (Pin 25) = CDONE     (Input, high ~3.15V when iCE40 config complete)
-//    PA3  (Pin 26) = MCU_STAT  (Output, active-high status LED D7 via R43 1k)
+// 4. iCE40UP5K-SG48ITR Control, Status LEDs & Rev 2 Power/Flash Sense
+//    PA0  (Pin 23) = FPGA_IRQ    (Input, active-high when RX FIFO non-empty)
+//    PA1  (Pin 24) = CRESET_B    (Output push-pull, active-low FPGA reset)
+//    PA2  (Pin 25) = CDONE       (Input, high ~3.15V when iCE40 config complete)
+//    PA3  (Pin 26) = MCU_STAT    (Output, DATA IN USB 2.0 I/O blink LED D7 via R43 1k)
+//    PA4  (Pin 29) = PD_PG_N     (Input pull-up, CH224A PG active-low when 12V/9V PD ok)
+//    PA5  (Pin 30) = PWR_IN_LED  (Output, POWER IN adequacy LED D9 via R49 1k: solid=OK, blink=LOW)
+//    PC0  (Pin 15) = VP_EXT_SNS  (ADC1_IN10, 100k/10k 11:1 divider on J6 VP_EXT_IN)
+//    PB2  (Pin 37) = FLASH_BTN   (Input pull-down, SW1 single-button live USB ISP entry + BOOT0 via D13)
 #define PIN_FPGA_IRQ_PORT   GPIOA
 #define PIN_FPGA_IRQ_BIT    0
 #define PIN_CRESET_B_PORT   GPIOA
@@ -32,6 +36,15 @@
 #define PIN_CDONE_BIT       2
 #define PIN_MCU_STAT_PORT   GPIOA
 #define PIN_MCU_STAT_BIT    3
+#define PIN_PD_PG_N_PORT    GPIOA
+#define PIN_PD_PG_N_BIT     4
+#define PIN_PWR_IN_LED_PORT GPIOA
+#define PIN_PWR_IN_LED_BIT  5
+#define PIN_VP_SNS_PORT     GPIOC
+#define PIN_VP_SNS_BIT      0
+#define PIN_VP_SNS_ADC_CH   10U
+#define PIN_FLASH_BTN_PORT  GPIOB
+#define PIN_FLASH_BTN_BIT   2
 
 // 5. iCE40UP5K-SG48ITR Slave-SPI Configuration Bus (SPI2 on Bank B)
 //    PB12 (Pin 51) = SPI2_NSS  -> U3 Pin 16 (IOB_35B_SPI_SS_B)

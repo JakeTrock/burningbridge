@@ -116,6 +116,45 @@ void gpio_set_mcu_stat(int level) {
     else       GPIOA->BCR  = (1U << 3);
 }
 
+static void gpio_set_pwr_in_led(int level) {
+    if (level) GPIOA->BSHR = (1U << PIN_PWR_IN_LED_BIT);
+    else       GPIOA->BCR  = (1U << PIN_PWR_IN_LED_BIT);
+}
+
+static int gpio_get_pd_pg_n(void) {
+    return (GPIOA->INDR & (1U << PIN_PD_PG_N_BIT)) ? 1 : 0;
+}
+
+static int gpio_get_flash_btn(void) {
+    return (GPIOB->INDR & (1U << PIN_FLASH_BTN_BIT)) ? 1 : 0;
+}
+
+static volatile uint8_t g_usb_io_pulse = 0;
+
+// Reads J6 POWER IN voltage in mV via R53/R54 (100k/10k -> 11:1 divider on PC0 / ADC1_IN10)
+static uint32_t adc1_read_vp_mv(void) {
+    ADC1->RSQR1  = 0;
+    ADC1->RSQR3  = PIN_VP_SNS_ADC_CH;
+    ADC1->STATR &= ~(1U << 1);               // clear EOC
+    ADC1->CTLR2 |= (1U << 22) | (1U << 0);   // SWSTART | ADON
+    uint32_t guard = 4000U;
+    while (((ADC1->STATR & (1U << 1)) == 0) && --guard) {}
+    uint32_t raw = ADC1->RDATAR & 0x0FFFU;
+    return (raw * 36300UL) / 4095UL;         // 3300 mV * 11 = 36300 mV full-scale
+}
+
+static void jump_to_wch_usb_bootloader(void) {
+    gpio_set_mcu_stat(1);
+    gpio_set_pwr_in_led(1);
+    USBHSD->CONTROL = 0;                     // drop USB 2.0 HS pull-up so host re-enumerates
+    delay_ms(30);
+    __asm__ volatile("csrci mstatus, 0x8");  // disable global IRQs
+    STK_CTLR = 0;
+    void (*rom_isp)(void) = (void (*)(void))0x1FFF8000UL;
+    rom_isp();
+    for (;;) {}
+}
+
 void spi2_write_bytes(const uint8_t *buf, size_t len) {
     for (size_t i = 0; i < len; ++i) {
         while ((SPI2->STATR & SPI_I2S_FLAG_TXE) == 0) {}
@@ -137,9 +176,11 @@ static void uart1_puts(const char *s) {
 static void board_periph_pins_init(void) {
     RCC_APB2PeriphClockCmd(
         RCC_APB2Periph_AFIO | RCC_APB2Periph_GPIOA | RCC_APB2Periph_GPIOB |
-        RCC_APB2Periph_GPIOD | RCC_APB2Periph_GPIOE | RCC_APB2Periph_USART1,
+        RCC_APB2Periph_GPIOC | RCC_APB2Periph_GPIOD | RCC_APB2Periph_GPIOE |
+        RCC_APB2Periph_ADC1 | RCC_APB2Periph_USART1,
         ENABLE);
     RCC_APB1PeriphClockCmd(RCC_APB1Periph_SPI2, ENABLE);
+    RCC->CFGR0 = (RCC->CFGR0 & ~(3U << 14)) | RCC_PCLK2_Div8; // 12 MHz ADC1 clock
 
     AFIO->PCFR2 |= AFIO_PCFR2_FSMC_NADV_DIS;
 
@@ -152,11 +193,32 @@ static void board_periph_pins_init(void) {
     io.GPIO_Mode  = GPIO_Mode_IN_FLOATING;
     GPIO_Init(GPIOA, &io);
 
+    io.GPIO_Pin   = GPIO_Pin_4;
+    io.GPIO_Mode  = GPIO_Mode_IPU;
+    GPIO_Init(GPIOA, &io);
+
     GPIOA->BSHR   = (1U << 1);
-    io.GPIO_Pin   = GPIO_Pin_1 | GPIO_Pin_3;
+    io.GPIO_Pin   = GPIO_Pin_1 | GPIO_Pin_3 | GPIO_Pin_5;
     io.GPIO_Speed = GPIO_Speed_50MHz;
     io.GPIO_Mode  = GPIO_Mode_Out_PP;
     GPIO_Init(GPIOA, &io);
+
+    io.GPIO_Pin   = GPIO_Pin_0;
+    io.GPIO_Mode  = GPIO_Mode_AIN;
+    GPIO_Init(GPIOC, &io);
+
+    io.GPIO_Pin   = GPIO_Pin_2;
+    io.GPIO_Mode  = GPIO_Mode_IPD;
+    GPIO_Init(GPIOB, &io);
+
+    ADC1->CTLR1   = 0;
+    ADC1->CTLR2   = (1U << 20) | (7U << 17) | (1U << 0); // EXTTRIG | SWSTART | ADON
+    ADC1->SAMPTR1 = (7U << 0);                           // Ch 10 = 239.5 cycles
+    delay_us(10);
+    ADC1->CTLR2  |= (1U << 3);                           // RSTCAL
+    for (uint32_t g = 4000; (ADC1->CTLR2 & (1U << 3)) && g; --g) {}
+    ADC1->CTLR2  |= (1U << 2);                           // CAL
+    for (uint32_t g = 8000; (ADC1->CTLR2 & (1U << 2)) && g; --g) {}
 
     io.GPIO_Pin   = GPIO_Pin_9;
     io.GPIO_Speed = GPIO_Speed_50MHz;
@@ -808,8 +870,9 @@ static void usbhs_poll(void) {
                     if (rxlen > EP2_HS_SIZE) rxlen = EP2_HS_SIZE;
                     if (rxlen > 0) {
                         memcpy(host_cmd_buf, ep2_rx_buf, rxlen);
-                        host_rx_len   = rxlen;
-                        host_rx_ready = 1;
+                        host_rx_len    = rxlen;
+                        host_rx_ready  = 1;
+                        g_usb_io_pulse = 1;
                     }
                     USBHSD->UEP2_RX_CTRL ^= USBHS_UEP_R_TOG_DATA1;
                     // Hold NAK until main loop consumes host_cmd_buf so rapid chunks never overwrite
@@ -974,6 +1037,7 @@ static void ep2_kick_dma(const uint8_t *src, uint16_t len) {
     ep2_stage_ready      = 0;
     USBHSD->UEP2_TX_CTRL = (USBHSD->UEP2_TX_CTRL & ~USBHS_UEP_T_RES_MASK) | USBHS_UEP_T_RES_ACK;
     g_last_usb_tx_tick   = ticks_now();
+    g_usb_io_pulse       = 1;
 }
 
 static void cdc_write_ascii(const char *buf, size_t len) {
@@ -1502,10 +1566,18 @@ int main(void) {
                    ((g_phy_ok_mask & 0x01) != 0);
 
     uint32_t last_blink      = ticks_now();
+    uint32_t last_pwr_poll   = ticks_now();
+    uint32_t usb_led_start   = 0;
+    uint8_t  usb_led_active  = 0;
+    uint32_t pwr_blink_tick  = ticks_now();
+    int      pwr_led_state   = 0;
+    uint32_t flash_hold_t0   = 0;
+    uint8_t  flash_holding   = 0;
     uint32_t last_report     = ticks_now();
     uint32_t last_async_poll = ticks_now();
-    int      led_state       = 1;
+    int      led_state       = 0;
     uint8_t  pkt_chunk[64];
+    gpio_set_mcu_stat(0);
 
     for (;;) {
         usbhs_poll();
@@ -1576,11 +1648,56 @@ int main(void) {
         }
 
         uint32_t now = ticks_now();
-        uint32_t blink_period = all_pass ? (g_sysclk_hz / 4UL) : (g_sysclk_hz / 20UL);
-        if ((uint32_t)(now - last_blink) >= blink_period) {
-            last_blink = now;
-            led_state = !led_state;
-            gpio_set_mcu_stat(led_state);
+
+        // 1. D7 (PA3 DATA I/O): blink ~12.5 Hz (40 ms ON / 40 ms OFF) on USB 2.0 HS data I/O, or fast-blink on self-test fault
+        if (!all_pass) {
+            if ((uint32_t)(now - last_blink) >= (g_sysclk_hz / 20UL)) {
+                last_blink = now;
+                led_state = !led_state;
+                gpio_set_mcu_stat(led_state);
+            }
+        } else {
+            uint32_t half_win = g_sysclk_hz / 25UL; // 40 ms
+            if (!usb_led_active && g_usb_io_pulse) {
+                g_usb_io_pulse = 0;
+                usb_led_active = 1;
+                usb_led_start  = now;
+                gpio_set_mcu_stat(1);
+            } else if (usb_led_active) {
+                uint32_t dt = (uint32_t)(now - usb_led_start);
+                if (dt >= (half_win * 2UL)) {
+                    usb_led_active = 0;
+                    gpio_set_mcu_stat(0);
+                } else if (dt >= half_win) {
+                    gpio_set_mcu_stat(0);
+                }
+            }
+        }
+
+        // 2. D9 (PA5 PWR IN): solid ON when POWER IN >= 8.8 V & CH224A PG ok; blink 2.5 Hz if additional power needed
+        if ((uint32_t)(now - last_pwr_poll) >= (g_sysclk_hz / 20UL)) {
+            last_pwr_poll = now;
+            int pwr_ok = (gpio_get_pd_pg_n() == 0) && (adc1_read_vp_mv() >= 8800UL);
+            if (pwr_ok) {
+                pwr_led_state = 1;
+                gpio_set_pwr_in_led(1);
+            } else if ((uint32_t)(now - pwr_blink_tick) >= (g_sysclk_hz / 5UL)) {
+                pwr_blink_tick = now;
+                pwr_led_state  = !pwr_led_state;
+                gpio_set_pwr_in_led(pwr_led_state);
+            }
+        }
+
+        // 3. SW1 (PB2 FLASH): 50 ms debounced single-button live jump to WCH USB ISP bootloader
+        if (gpio_get_flash_btn()) {
+            if (!flash_holding) {
+                flash_holding = 1;
+                flash_hold_t0 = now;
+            } else if ((uint32_t)(now - flash_hold_t0) >= (g_sysclk_hz / 20UL)) {
+                jump_to_wch_usb_bootloader();
+            }
+        } else {
+            flash_holding = 0;
         }
     }
 }
