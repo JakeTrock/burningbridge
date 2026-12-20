@@ -1,0 +1,20 @@
+Makefile
+  s_4fb1c7dcb69452::t_9ddb9dd5f948e7 10-11,13
+  s_4fb1c7dcb69452::t_de666a83692a96 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2f118188f0fe3a06fc529c98d6fed8e18652f8e1",
+  "prompts": {},
+  "sessions": {
+    "s_4fb1c7dcb69452": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dfdb09260ffeSNFoXgMUhXTB0g",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": null
+    }
+  }
+}
