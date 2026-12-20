@@ -1,0 +1,19 @@
+fw_phy_integrated/fw_phy_integrated.kicad_pcb
+  s_4fb1c7dcb69452::t_7a437d9c3f80e3 1-70913
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "63d9557fde1fa99e55d7a09cca30792834226a7d",
+  "prompts": {},
+  "sessions": {
+    "s_4fb1c7dcb69452": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dfdb09260ffeSNFoXgMUhXTB0g",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "JakeTrock <17764452+JakeTrock@users.noreply.github.com>"
+    }
+  }
+}
