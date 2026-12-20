@@ -1,0 +1,26 @@
+Makefile
+  s_4fb1c7dcb69452::t_49e93219c4e928 28-31
+  s_4fb1c7dcb69452::t_a08d188f0b235e 25-27
+  s_4fb1c7dcb69452::t_de666a83692a96 12
+  s_4fb1c7dcb69452::t_9ddb9dd5f948e7 10-11,13
+  s_4fb1c7dcb69452::t_882b676f697154 32-34
+  s_4fb1c7dcb69452::t_daee10de3d2d59 7-9
+  s_4fb1c7dcb69452::t_7cfc6bb1496628 14-16,22-24
+  s_4fb1c7dcb69452::t_020f3b4f637cf6 35-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a50711795a85f79b42a997e4f00f3f3754292fe8",
+  "prompts": {},
+  "sessions": {
+    "s_4fb1c7dcb69452": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dfdb09260ffeSNFoXgMUhXTB0g",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": null
+    }
+  }
+}
