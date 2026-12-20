@@ -1,0 +1,21 @@
+Makefile
+  s_4fb1c7dcb69452::t_49e93219c4e928 27-30
+  s_4fb1c7dcb69452::t_a08d188f0b235e 24-26
+  s_4fb1c7dcb69452::t_882b676f697154 31-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9c6eb03a5604dc9f274fc8f350dcdf641b9451de",
+  "prompts": {},
+  "sessions": {
+    "s_4fb1c7dcb69452": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dfdb09260ffeSNFoXgMUhXTB0g",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "Jacob Trock <jgh@geocrypt.me>"
+    }
+  }
+}
