@@ -1,25 +1,27 @@
 # BurningBridge
 
-Open-source **USB-C (USB 2.0 High-Speed, 480 Mbps) to FireWire 400 (IEEE 1394a)** hardware bridge, FPGA Link Layer, bare-metal RISC-V MCU firmware, and macOS userspace capture/control client.
+BurningBridge is a firewire-USB2 bridge built as open-sourced as possible. I have a writeup below, and more devices and modalities will be tested as I acquire more means to test (this is only tested with a television camera so far but there are plans for HDDs, i-link powered DAWs and more, as well as a proper userspace driver for the big 3 operating systems. 
 
 **Writeup & Hardware Bring-Up Log:** [jake.trock.com/blog.html#firewire-usb-bridge](https://jake.trock.com/blog.html#firewire-usb-bridge)
 
 ![BurningBridge Rev 1 3D Isometric Render](assets/board_3d_iso.png)
 
-| Top Side (`F.Cu`) | Bottom Side (`B.Cu`) |
+| Top | Bottom |
 | :---: | :---: |
 | ![BurningBridge Rev 1 Top 3D Render](assets/board_3d_front.png) | ![BurningBridge Rev 1 Bottom 3D Render](assets/board_3d_back.png) |
 
-Built around three non-BGA ICs on a 4-layer `92 × 60 mm` PCB:
-- **`TSB41AB2`** — Dual-port 400 Mbps IEEE 1394a PHY (`49.152 MHz` synchronous 8-bit PHY-Link bus)
+BB was built using:
+- **`TSB41AB2`** — Dual-port 400 Mbps IEEE 1394a PHY (`49.152 MHz` w/ synchronous 8-bit PHY-Link bus)
 - **`iCE40UP5K-SG48I`** — IEEE 1394a Link Layer in open-source Verilog: 8.000 kHz hardware Cycle Master, dual header/data CRC-32 engine, sub-`0.4 µs` hardware Auto-Ack FSM (`ack_pending`, `ack_complete`, `ack_busy_X`, `ack_data_error`), 64-byte Async RX/TX mailboxes, empty-CIP hardware filter, and 64 KiB SPRAM packet FIFO
 - **`CH32V307VCT6`** — 96 MHz RISC-V MCU that boots the iCE40 bitstream from internal flash over Slave-SPI (`$0` external flash), talks to the FPGA over an 8-bit asynchronous FSMC bus, and streams packets to the host over double-buffered 480 Mbps USB 2.0 High-Speed Bulk DMA
 
-## Test Capture Output
+## What can it do so far?
 
-Lossless `1440×1080i` (`16:9` display aspect, `26.16 Mbps` MPEG-2 Transport Stream over IEC 61883-4 CIP) captured directly over USB-C into macOS from a Sony HVR-S270U HDV camcorder (`100.000%` IEEE 1394 data CRC-32 valid, `0` CIP DBC gaps, `0` MPEG-TS continuity errors):
+I was able to capture interlaced 1080i bctv signal from a real sony HVR-S270U, the result can be seen below:
 
 ![1080i HDV Test Capture Frame via BurningBridge Rev 1](assets/hdv_test_capture.jpg)
+
+I also tested this with another TI 1394 PHY connected over pci-e to a test computer and was able to have it communicate at full speed firewire 400.
 
 ## Repository Layout
 
