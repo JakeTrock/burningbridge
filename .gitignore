@@ -1,0 +1,36 @@
+# Session / AI harness state
+.opencode/
+
+# Build & simulation outputs
+build/
+*.o
+*.elf
+*.bin
+*.asc
+*.vcd
+fpga_bitstream.h
+
+# Python & OS caches
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+
+# KiCad local state, locks, backups & generated outputs
+*.kicad_prl
+*.lck
+~*.lck
+*-backups/
+.mcp-backups/
+.history/
+*_drc_violations.json
+*_erc_violations.json
+*/jlcpcb_production/gerbers/
+*/jlcpcb_production/*.zip
+
+# Captured media & bench dumps
+*.ts
+*.mp4
+*.raw
+*.pcap
+*.pcapng

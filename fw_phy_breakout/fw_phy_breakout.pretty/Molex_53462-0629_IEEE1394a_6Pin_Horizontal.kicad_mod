@@ -1,0 +1,148 @@
+(footprint "Molex_53462-0629_IEEE1394a_6Pin_Horizontal"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Molex 53462-0629 / 0534620001 IEEE 1394a 6-pin Right-Angle Flat SMT Receptacle (SD-53462-010)")
+  (tags "IEEE1394 FireWire 1394a 6pin Molex 53462-0629 0534620001")
+
+  (property "Reference" "REF**" (at 1 -7.8 0)
+    (layer "F.SilkS")
+    (uuid "9ded36e2-fd24-4624-9bc1-beafc866086d")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "Molex_53462-0629_IEEE1394a_6Pin_Horizontal" (at 1 7.8 0)
+    (layer "F.Fab")
+    (uuid "4ace6020-6726-47e3-8b03-4482b19ac229")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "bf028f8f-f679-4cc6-b808-44b96667a8fb")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -4.2 -7)
+    (end 6.2 7)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "507f880b-3faa-4199-9317-9c2b4952b3b0")
+  )
+
+  (fp_rect
+    (start -3.8 -6.8)
+    (end 6 6.8)
+    (stroke (width 0.12) (type default))
+    (fill none)
+    (layer "F.SilkS")
+    (uuid "a1ac5415-47e6-46ed-995d-e63531bd1208")
+  )
+
+  (fp_rect
+    (start -3.8 -6.65)
+    (end 5.8 6.65)
+    (stroke (width 0.1) (type default))
+    (fill none)
+    (layer "F.Fab")
+    (uuid "b9884ba8-463e-4737-9067-c2a38845e4e9")
+  )
+
+  (pad "1" smd roundrect
+    (at 4.65 -2.5)
+    (size 2.2 0.7)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "0f72190c-3389-4147-a671-756843245bc4")
+  )
+
+  (pad "2" smd roundrect
+    (at 4.65 -1.5)
+    (size 2.2 0.7)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "0dc9c059-889b-4823-8746-1da8a5fe576a")
+  )
+
+  (pad "3" smd roundrect
+    (at 4.65 -0.5)
+    (size 2.2 0.7)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "d38ffc5b-370f-4e30-842b-4c875665c6e1")
+  )
+
+  (pad "4" smd roundrect
+    (at 4.65 0.5)
+    (size 2.2 0.7)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "201b5693-fea8-422e-9210-a3825eeef431")
+  )
+
+  (pad "5" smd roundrect
+    (at 4.65 1.5)
+    (size 2.2 0.7)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "edfdeff3-cc8b-4c83-937c-08f53c97fc48")
+  )
+
+  (pad "6" smd roundrect
+    (at 4.65 2.5)
+    (size 2.2 0.7)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "8de8e146-9a2a-41de-a310-c085e0c54764")
+  )
+
+  (pad "7" smd roundrect
+    (at -2.2 -6.1)
+    (size 1.6 1)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "90b5cc24-4558-4a40-9d21-3876c063112f")
+  )
+
+  (pad "7" smd roundrect
+    (at -2.2 6.1)
+    (size 1.6 1)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "a4ab3cdf-e932-4899-969e-f659b50f8686")
+  )
+
+  (pad "8" smd roundrect
+    (at 3.1 -6.1)
+    (size 3 1.4)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "6a6bd2fc-ad13-4cee-bae3-527009de937d")
+  )
+
+  (pad "8" smd roundrect
+    (at 3.1 6.1)
+    (size 3 1.4)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "6900d8ed-9c4b-403b-8028-849875193128")
+  )
+
+  (pad "" np_thru_hole circle
+    (at 0 -5)
+    (size 1.6 1.6)
+    (drill 1.6)
+    (layers "*.Cu" "*.Mask")
+    (uuid "028ca71e-4c29-49b5-b6ca-a6b852622020")
+  )
+
+  (pad "" np_thru_hole circle
+    (at 0 5)
+    (size 1.6 1.6)
+    (drill 1.6)
+    (layers "*.Cu" "*.Mask")
+    (uuid "f5a2e43e-ed7e-41df-9aa3-26103bf3caf9")
+  )
+
+)

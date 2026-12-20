@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "fw_phy_breakout")(type "KiCad")(uri "${KIPRJMOD}/fw_phy_breakout_edge.kicad_sym")(options "")(descr "BurningBridge Phase 1 FireWire PHY Breakout symbols"))
+)

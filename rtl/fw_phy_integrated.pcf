@@ -1,0 +1,42 @@
+# Physical Pin Constraints for fw_phy_integrated (U3: ICE40UP5K-SG48ITR)
+# Verified 1:1 against fw_phy_integrated.kicad_pcb netlist
+
+# 49.152 MHz PHY-Link Global Clock (TSB41AB2 SYSCLK Pin 2 -> U3 Pin 35 IOT_46B_G0)
+set_io -nowarn pmod_sclk    35
+
+# TSB41AB2 PHY-Link Control & Data Bus (Bank 0 / Bank 2)
+set_io -nowarn pmod_ctl0    37
+set_io -nowarn pmod_ctl1    34
+set_io -nowarn pmod_d0      23
+set_io -nowarn pmod_d1      25
+set_io -nowarn pmod_d2      36
+set_io -nowarn pmod_d3      43
+set_io -nowarn pmod_d4      38
+set_io -nowarn pmod_d5      42
+set_io -nowarn pmod_d6      44
+set_io -nowarn pmod_d7      46
+
+# TSB41AB2 Management & Status Pins
+set_io -nowarn lreq         32
+set_io -nowarn lps          31
+set_io -nowarn linkon       28
+set_io -nowarn cna          27
+set_io -nowarn phy_reset_n  26
+
+# CH32V307VCT6 8-Bit Asynchronous FSMC Bus (Bank 1 / Bank 2)
+set_io -nowarn fsmc_d0      2
+set_io -nowarn fsmc_d1      3
+set_io -nowarn fsmc_d2      4
+set_io -nowarn fsmc_d3      45
+set_io -nowarn fsmc_d4      47
+set_io -nowarn fsmc_d5      48
+set_io -nowarn fsmc_d6      6
+set_io -nowarn fsmc_d7      9
+set_io -nowarn fsmc_noe     10
+set_io -nowarn fsmc_nwe     11
+set_io -nowarn fsmc_ne1     12
+set_io -nowarn fsmc_a16     13
+
+# MCU Interrupt & Activity LED (D6)
+set_io -nowarn fpga_irq     21
+set_io -nowarn fpga_act     20

@@ -1,0 +1,25 @@
+# Physical Pin Constraints for External 1BitSquared iCEBreaker plugged into J3 (PMOD1A) & J4 (PMOD1B)
+# With J3/J4 at 180 deg on left board edge:
+#   J3 Pad 6 (PMOD_SCLK) -> iCEBreaker PMOD1A Pin 10 (P1A10 = ICE40UP5K-SG48 Pin 44 = GBIN6)
+
+set_io -nowarn pmod_sclk    44
+set_io -nowarn lps          4
+set_io -nowarn lreq         2
+set_io -nowarn cna          47
+set_io -nowarn pmod_ctl1    45
+set_io -nowarn phy_reset_n  3
+set_io -nowarn pmod_ctl0    48
+set_io -nowarn linkon       46
+
+set_io -nowarn pmod_d3      43
+set_io -nowarn pmod_d7      38
+set_io -nowarn pmod_d2      34
+set_io -nowarn pmod_d6      31
+set_io -nowarn pmod_d1      42
+set_io -nowarn pmod_d5      36
+set_io -nowarn pmod_d0      32
+set_io -nowarn pmod_d4      28
+
+# iCEBreaker FT2232H UART & LEDs for Phase-1 standalone bring-up
+set_io -nowarn fpga_act     11
+set_io -nowarn fpga_irq     37
