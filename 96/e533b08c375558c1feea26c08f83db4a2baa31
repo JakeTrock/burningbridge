@@ -1,0 +1,47 @@
+README.md
+  s_4fb1c7dcb69452::t_cf60a51bc3274e 26-40,45
+fw_phy_rev2/fp-lib-table
+  s_4fb1c7dcb69452::t_2d6b8791833b86 1-6
+fw_phy_rev2/fw_phy_rev2.3dshapes/PI4FW-R23A-001.wrl
+  s_4fb1c7dcb69452::t_b3897b95c7f0d4 1-377
+fw_phy_rev2/fw_phy_rev2.3dshapes/TS-1187A.wrl
+  s_4fb1c7dcb69452::t_b933ef7650ba14 1-35
+fw_phy_rev2/fw_phy_rev2.kicad_pcb
+  s_4fb1c7dcb69452::t_b563a5a43557b5 1-68085
+fw_phy_rev2/fw_phy_rev2.kicad_pro
+  s_4fb1c7dcb69452::t_fb68346780f877 1-333
+fw_phy_rev2/fw_phy_rev2.kicad_sch
+  s_4fb1c7dcb69452::t_952067c4daa770 1-29510
+fw_phy_rev2/fw_phy_rev2.kicad_sym
+  s_4fb1c7dcb69452::t_5f7ce26cf916ff 1-2475
+fw_phy_rev2/fw_phy_rev2.pretty/PI4FW-R23A-001_IEEE1394a_6Pin_Horizontal_THT.kicad_mod
+  s_4fb1c7dcb69452::t_04d999c758d5ec 1-118
+fw_phy_rev2/fw_phy_rev2.pretty/Texas_HTQFP-64-1EP_10x10mm_P0.5mm_JLC03mmDrill.kicad_mod
+  s_4fb1c7dcb69452::t_044b530f7a151e 1-1281
+fw_phy_rev2/fw_phy_rev2.pretty/WCH_ESSOP-10-1EP_3.9x4.9mm_P1.0mm.kicad_mod
+  s_4fb1c7dcb69452::t_8c8ed6d290f6e6 1-245
+fw_phy_rev2/sym-lib-table
+  s_4fb1c7dcb69452::t_583a66b81e0f9d 1-6
+rtl/sim_top.v
+  s_4fb1c7dcb69452::t_67fcf499094eb8 124-125,128-139
+fw/board_pins.h
+  s_4fb1c7dcb69452::t_67323474d6a1ac 22-30,39-47
+fw/bringup_app.c
+  s_4fb1c7dcb69452::t_fd678c6513ddc0 119-157,179-180,183,196-199,201,206-222,873-875,1040,1569-1575,1578,1580,1651-1700
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "96e533b08c375558c1feea26c08f83db4a2baa31",
+  "prompts": {},
+  "sessions": {
+    "s_4fb1c7dcb69452": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dfdb09260ffeSNFoXgMUhXTB0g",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "JakeTrock <17764452+JakeTrock@users.noreply.github.com>"
+    }
+  }
+}
