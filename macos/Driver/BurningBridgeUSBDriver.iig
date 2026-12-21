@@ -1,0 +1,38 @@
+#ifndef BurningBridgeUSBDriver_h
+#define BurningBridgeUSBDriver_h
+
+#include <Availability.h>
+#include <DriverKit/IOService.iig>
+#include <DriverKit/IOUserClient.iig>
+#include <DriverKit/IOBufferMemoryDescriptor.iig>
+#include <DriverKit/IOMemoryDescriptor.iig>
+#include <DriverKit/OSAction.iig>
+#include <USBDriverKit/IOUSBHostInterface.iig>
+#include <USBDriverKit/IOUSBHostPipe.iig>
+
+#include "../Shared/BBSharedRing.h"
+
+class BurningBridgeUSBDriver : public IOService
+{
+public:
+    virtual bool init() override;
+    virtual kern_return_t Start(IOService * provider) override;
+    virtual kern_return_t Stop(IOService * provider) override;
+    virtual void free() override;
+
+    virtual kern_return_t NewUserClient(uint32_t type, IOUserClient ** userClient) override;
+
+    virtual void CompleteBulkIn(
+        OSAction * action,
+        IOReturn   status,
+        uint32_t   actualByteCount,
+        uint64_t   completionTimestamp) TYPE(IOUSBHostPipe::CompleteAsyncIO);
+
+    IOMemoryDescriptor * CopySharedRingMemory() LOCALONLY;
+    kern_return_t SendBulkCommand(const void * data, uint32_t length) LOCALONLY;
+    kern_return_t SetBulkStreamRunning(bool running) LOCALONLY;
+    kern_return_t ResetSharedRing() LOCALONLY;
+    void GetDriverStatus(BBDriverStatus * outStatus) LOCALONLY;
+};
+
+#endif // BurningBridgeUSBDriver_h
