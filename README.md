@@ -25,12 +25,7 @@ I also tested this with another TI 1394 PHY connected over pci-e to a test compu
 
 ## BBv2 (in progress)
 
-`fw_phy_rev2/` shrinks BurningBridge into an **ISO/IEC 7810 ID-1 (`85.60 × 53.98 mm`, credit-card size)** 4-layer revision (`0` ERC / `0` DRC violations, pending fab & hardware bring-up):
-
-- **Real IEEE 1394a Jacks & `VP` Passthrough:** Replaces the PCB edge tongues with dual horizontal 6-pin FireWire 400 receptacles (**`1394 1`**, **`1394 2`** — Molex `53462-0629`) sharing a `30 V / 1.5 A` `VP_BUS` rail, fed from **`POWER IN`** (`12 V` USB-PD via `CH224A` + `1.5 A` `30 V` polyfuse `F1` + `SS34` Schottky OR-ing).
-- **Single-Button Flashing & No Prototyping Cruft:** Drops all Rev 1 debug/PMOD headers, jumper pads, and the spare oscillator slot; **`SW1` (`Flash enable`)** jumps live into the WCH USB ISP bootloader (`PB2`) while running or asserts `BOOT0` (`D13`) on cold plug-in over **`DATA IN`**.
-- **5 Status LEDs:** **`PWR ON`** (`+3V3`), **`Power status`** (solid when `POWER IN` is `≥ 8.8 V` with USB-PD `PG#`; blinking if additional power input is needed or undervoltage), **`USB I/O`** (USB 2.0 High-Speed activity), and independent per-port **`1394 1` `I/O`** (`D6`) and **`1394 2` `I/O`** (`D5`) activity lights.
-- **Single-Sided Silkscreen & Loop Warning:** Front-only **`POWER IN`**, **`DATA IN`**, **`1394 1`**, and **`1394 2`** port badges, flaming suspension-bridge **`burningbridge`** logo (with the FireWire deck cable looping into the `b`), and an IEEE 1394 bus-loop warning box.
+A second revision is in progress pending any issues encountered with the prototype, this should fix some power delivery, ease-of-use, and stylistic issues present with the last version. V2 will do away with debug headers, give more clear information to the user about undervolts, handle firewire power delivery chains properly (in some passthrough scenarios, you may not need supplemental power if you are doing a pc-bb-peripheral chain). Status lights and silkscreens are also more information-rich so end-users may debug for their use-case without having to understand quirks of this system
 
 <img src="assets/rev2_3d_front.png" alt="BurningBridge BBv2 Top 3D Render" width="500">
 
@@ -38,12 +33,11 @@ I also tested this with another TI 1394 PHY connected over pci-e to a test compu
 
 | Path | Description |
 |---|---|
-| `fw_phy_rev2/` | **BBv2 (in progress) — ISO/IEC 7810 ID-1 (`85.60 × 53.98 mm`) 4-Layer KiCad 10 PCB** with dual Molex `53462-0629` 1394a jacks, `30 V / 1.5 A` `VP` passthrough, single-button `SW1` (`Flash enable`), 5 status LEDs, and single-sided front silkscreen |
-| `fw_phy_integrated/` | **Rev 1 Integrated 4-Layer KiCad 10 PCB** (`TSB41AB2` + `iCE40UP5K` + `CH32V307` + `CH224A` optional 12 V/9 V USB-PD bus power + dual sculpted 1394a edge tongues), custom footprints, and BOM/CPL tables |
-| `fw_phy_breakout/` | Phase 1 dual-port `TSB41AB2` Molex-receptacle PMOD breakout KiCad project |
-| `fw_phy_breakout_edge/` | Phase 1 dual-port `TSB41AB2` sculpted PCB-edge tongue PMOD breakout KiCad project |
-| `rtl/` | Synthesizable `iCE40UP5K` Verilog RTL (`top_burningbridge.v`, `phy_link_if.v`, `auto_ack_fsm.v`, `crc32_ieee1394.v`, `spram_packet_fifo.v`, `fsmc_slave_if.v`), pin constraints (`.pcf`), and `CXXRTL` cycle-accurate testbench (`sim_cxxrtl.cpp`) |
-| `fw/` | Bare-metal `CH32V307VCT6` firmware (`bringup_app.c`, `fsmc_fpga.c`, `ice40_spi_loader.c`) and macOS standalone IEEE 1394a IRM / AV/C / 1080i HDV capture CLI (`bb_standalone.py`) |
+| `fw_phy_rev2/` | **BBv2 (in progress) — the newest iteration, not yet validated, but released early for anyone brave enough |
+| `fw_phy_integrated/` | **BBv1** - a full-fat prototype to better validate the hardware-software interaction and find edge cases. Functional according to cursory testing |
+| `fw_phy_breakout/` | Texas instruments 1394 PHY test board |
+| `rtl/` | Verilog RTL for our `iCE40UP5K` FPGA and their testbench |
+| `fw/` | Firmware for our `CH32V307VCT6` MCU and standalone IEEE 1394a IRM / AV/C / 1080i HDV capture CLI (`bb_standalone.py`) for macOS |
 
 ## Building & Running
 
