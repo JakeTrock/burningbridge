@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleExecutable</key>
+    <string>com.burningbridge.driver</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.burningbridge.driver</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>BurningBridgeUSBDriver</string>
+    <key>CFBundlePackageType</key>
+    <string>DEXT</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>OSBundleUsageDescription</key>
+    <string>High-speed USB 2.0 DriverKit transport for the BurningBridge IEEE 1394a FireWire bridge.</string>
+    <key>IOKitPersonalities</key>
+    <dict>
+        <key>BurningBridgeUSBDataInterface</key>
+        <dict>
+            <key>CFBundleIdentifier</key>
+            <string>com.burningbridge.driver</string>
+            <key>IOClass</key>
+            <string>IOUserService</string>
+            <key>IOProviderClass</key>
+            <string>IOUSBHostInterface</string>
+            <key>IOUserClass</key>
+            <string>BurningBridgeUSBDriver</string>
+            <key>IOUserServerName</key>
+            <string>com.burningbridge.driver</string>
+            <key>idVendor</key>
+            <integer>6790</integer>
+            <key>idProduct</key>
+            <integer>65036</integer>
+            <key>bConfigurationValue</key>
+            <integer>1</integer>
+            <key>bInterfaceNumber</key>
+            <integer>1</integer>
+            <key>UserClientProperties</key>
+            <dict>
+                <key>IOClass</key>
+                <string>IOUserUserClient</string>
+                <key>IOUserClass</key>
+                <string>BurningBridgeUserClient</string>
+            </dict>
+        </dict>
+    </dict>
+</dict>
+</plist>
