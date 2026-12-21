@@ -15,7 +15,7 @@ CFLAGS    := --target=riscv32-unknown-none-elf -march=rv32imac_zicsr -mabi=ilp32
              -Os -ffunction-sections -fdata-sections -fno-builtin -nostdlib \
              -Ifw -I$(BUILD_DIR) -I$(SPL_DIR)/inc -I$(CORE_DIR)
 
-.PHONY: all rtl fw sim flash clean
+.PHONY: all rtl fw sim flash linux linux-test clean
 
 all: rtl fw
 
@@ -76,6 +76,12 @@ sim: | $(BUILD_DIR)
 
 flash: $(BUILD_DIR)/burningbridge_bringup.bin
 	wchisp flash $<
+
+linux:
+	$(MAKE) -C linux all
+
+linux-test:
+	$(MAKE) -C linux test
 
 clean:
 	rm -rf $(BUILD_DIR)
