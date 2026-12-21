@@ -28,21 +28,17 @@ I also tested this with another TI 1394 PHY connected over pci-e to a test compu
 `fw_phy_rev2/` shrinks BurningBridge into an **ISO/IEC 7810 ID-1 (`85.60 × 53.98 mm`, credit-card size)** 4-layer revision (`0` ERC / `0` DRC violations, pending fab & hardware bring-up):
 
 - **Real IEEE 1394a Jacks & `VP` Passthrough:** Replaces the PCB edge tongues with dual horizontal 6-pin FireWire 400 receptacles (**`1394 1`**, **`1394 2`** — Molex `53462-0629`) sharing a `30 V / 1.5 A` `VP_BUS` rail, fed from **`POWER IN`** (`12 V` USB-PD via `CH224A` + `1.5 A` `30 V` polyfuse `F1` + `SS34` Schottky OR-ing).
-- **Single-Button Flashing & No Prototyping Cruft:** Drops all Rev 1 debug/PMOD headers, jumper pads, and the spare oscillator slot; **`SW1` (`FLASH`)** jumps live into the WCH USB ISP bootloader (`PB2`) while running or asserts `BOOT0` (`D13`) on cold plug-in over **`DATA IN`**.
-- **4 By-Port Status LEDs:** **`PWR ON`** (`+3V3`), **`PWR IN`** (solid when `POWER IN` is `≥ 8.8 V` with USB-PD `PG#`; blinks when additional power is needed), **`DATA I/O`** (USB 2.0 High-Speed activity), and **`1394 I/O`** (FireWire 1394 1/2 activity).
-- **Silkscreen & Loop Warning:** Framed **`POWER IN`**, **`DATA IN`**, **`1394 1`**, and **`1394 2`** port badges, vector BurningBridge suspension-bridge-in-flames backplate art, and top/bottom IEEE 1394 loop warning notices.
+- **Single-Button Flashing & No Prototyping Cruft:** Drops all Rev 1 debug/PMOD headers, jumper pads, and the spare oscillator slot; **`SW1` (`Flash enable`)** jumps live into the WCH USB ISP bootloader (`PB2`) while running or asserts `BOOT0` (`D13`) on cold plug-in over **`DATA IN`**.
+- **5 Status LEDs:** **`PWR ON`** (`+3V3`), **`Power status`** (solid when `POWER IN` is `≥ 8.8 V` with USB-PD `PG#`; blinking if additional power input is needed or undervoltage), **`USB I/O`** (USB 2.0 High-Speed activity), and independent per-port **`1394 1` `I/O`** (`D6`) and **`1394 2` `I/O`** (`D5`) activity lights.
+- **Single-Sided Silkscreen & Loop Warning:** Front-only **`POWER IN`**, **`DATA IN`**, **`1394 1`**, and **`1394 2`** port badges, flaming suspension-bridge **`burningbridge`** logo (with the FireWire deck cable looping into the `b`), and an IEEE 1394 bus-loop warning box.
 
-![BurningBridge BBv2 ID-1 3D Isometric Render](assets/rev2_3d_iso.png)
-
-| BBv2 Top | BBv2 Bottom |
-| :---: | :---: |
-| ![BurningBridge BBv2 Top 3D Render](assets/rev2_3d_front.png) | ![BurningBridge BBv2 Bottom 3D Render](assets/rev2_3d_back.png) |
+<img src="assets/rev2_3d_front.png" alt="BurningBridge BBv2 Top 3D Render" width="500">
 
 ## Repository Layout
 
 | Path | Description |
 |---|---|
-| `fw_phy_rev2/` | **BBv2 (in progress) — ISO/IEC 7810 ID-1 (`85.60 × 53.98 mm`) 4-Layer KiCad 10 PCB** with dual Molex `53462-0629` 1394a jacks, `30 V / 1.5 A` `VP` passthrough, single-button `SW1` flash, 4 by-port LEDs, and BurningBridge + loop-warning silkscreen |
+| `fw_phy_rev2/` | **BBv2 (in progress) — ISO/IEC 7810 ID-1 (`85.60 × 53.98 mm`) 4-Layer KiCad 10 PCB** with dual Molex `53462-0629` 1394a jacks, `30 V / 1.5 A` `VP` passthrough, single-button `SW1` (`Flash enable`), 5 status LEDs, and single-sided front silkscreen |
 | `fw_phy_integrated/` | **Rev 1 Integrated 4-Layer KiCad 10 PCB** (`TSB41AB2` + `iCE40UP5K` + `CH32V307` + `CH224A` optional 12 V/9 V USB-PD bus power + dual sculpted 1394a edge tongues), custom footprints, and BOM/CPL tables |
 | `fw_phy_breakout/` | Phase 1 dual-port `TSB41AB2` Molex-receptacle PMOD breakout KiCad project |
 | `fw_phy_breakout_edge/` | Phase 1 dual-port `TSB41AB2` sculpted PCB-edge tongue PMOD breakout KiCad project |

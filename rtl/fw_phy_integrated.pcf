@@ -40,3 +40,4 @@ set_io -nowarn fsmc_a16     13
 # MCU Interrupt & Activity LED (D6)
 set_io -nowarn fpga_irq     21
 set_io -nowarn fpga_act     20
+set_io -nowarn fpga_act2    19

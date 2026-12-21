@@ -52,7 +52,8 @@ module sim_top (
     input  wire       fsmc_a16,
 
     output wire       fpga_irq,
-    output wire       fpga_act
+    output wire       fpga_act,
+    output wire       fpga_act2
 );
     // Power-on reset matching top_burningbridge.v
     reg [3:0] por_cnt = 4'd0;
@@ -118,30 +119,44 @@ module sim_top (
     wire [15:0] local_node_id;
     wire        auto_ack_en;
     wire        phy_rst_req;
+    wire [1:0]  port_io_mask;
     wire        fpga_irq_raw;
-    reg         fpga_irq_r = 1'b0;
-    reg         fpga_act_r = 1'b0;
-    reg [21:0]  act_cnt    = 22'd0;
-    wire        pkt_io_act = rx_active | tx_busy;
+    reg         fpga_irq_r  = 1'b0;
+    reg         fpga_act_r  = 1'b0;
+    reg         fpga_act2_r = 1'b0;
+    reg [21:0]  act1_cnt    = 22'd0;
+    reg [21:0]  act2_cnt    = 22'd0;
+    wire        pkt_io_act  = rx_active | tx_busy;
+    wire        p1_io_act   = pkt_io_act & port_io_mask[0];
+    wire        p2_io_act   = pkt_io_act & port_io_mask[1];
 
     always @(posedge pmod_sclk) begin
         if (!rst_n) begin
-            fpga_irq_r <= 1'b0;
-            fpga_act_r <= 1'b0;
-            act_cnt    <= 22'd0;
+            fpga_irq_r  <= 1'b0;
+            fpga_act_r  <= 1'b0;
+            fpga_act2_r <= 1'b0;
+            act1_cnt    <= 22'd0;
+            act2_cnt    <= 22'd0;
         end else begin
             fpga_irq_r <= fpga_irq_raw;
-            if (act_cnt != 22'd0)
-                act_cnt <= act_cnt - 22'd1;
-            else if (pkt_io_act)
-                act_cnt <= 22'h3F_FFFF;
-            fpga_act_r <= (act_cnt != 22'd0) ? act_cnt[21] : pkt_io_act;
+            if (act1_cnt != 22'd0)
+                act1_cnt <= act1_cnt - 22'd1;
+            else if (p1_io_act)
+                act1_cnt <= 22'h3F_FFFF;
+            fpga_act_r <= (act1_cnt != 22'd0) ? act1_cnt[21] : p1_io_act;
+
+            if (act2_cnt != 22'd0)
+                act2_cnt <= act2_cnt - 22'd1;
+            else if (p2_io_act)
+                act2_cnt <= 22'h3F_FFFF;
+            fpga_act2_r <= (act2_cnt != 22'd0) ? act2_cnt[21] : p2_io_act;
         end
     end
 
     assign phy_reset_n = rst_n & ~phy_rst_req;
     assign fpga_irq    = fpga_irq_r;
     assign fpga_act    = fpga_act_r;
+    assign fpga_act2   = fpga_act2_r;
 
     phy_link_if u_phy_link (
         .sclk(pmod_sclk), .rst_n(rst_n),
@@ -194,7 +209,7 @@ module sim_top (
         .cycle_time(cycle_time), .cycle_tick_8khz(cycle_tick_8khz), .rx_count(rx_count), .rx_empty(rx_empty),
         .rx_active(rx_active), .rx_byte_valid(rx_byte_valid), .rx_byte(rx_byte), .rx_eop(rx_eop), .crc_ok_at_eop(crc_ok_at_eop), .rx_last_speed(rx_last_speed),
         .async_pkt_accept(async_pkt_accept), .local_node_id(local_node_id), .auto_ack_en(auto_ack_en), .hdv_filter_en(hdv_filter_en),
-        .fifo_clr(fifo_clr), .phy_rst_req(phy_rst_req), .async_mbox_busy(async_mbox_busy),
+        .fifo_clr(fifo_clr), .phy_rst_req(phy_rst_req), .port_io_mask(port_io_mask), .async_mbox_busy(async_mbox_busy),
         .lreq_start(lreq_start), .lreq_len(lreq_len), .lreq_frame(lreq_frame),
         .tx_start(tx_start), .tx_is_pri(tx_is_pri), .tx_speed(tx_speed), .tx_len(tx_len),
         .tx_rd_idx(tx_rd_idx), .tx_rd_byte(tx_rd_byte), .tx_busy(tx_busy),

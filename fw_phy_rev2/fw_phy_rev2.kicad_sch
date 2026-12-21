@@ -27717,9 +27717,15 @@
 		(at 566.4200000000001 193.04000000000002)
 		(uuid "efbdc08e-0fe3-4a81-897a-bc7f1505724f")
 	)
-	(no_connect
-		(at 566.4200000000001 195.58)
-		(uuid "54d061c6-d5b8-40a3-976a-038e5cdd7074")
+	(label "FPGA_ACT2"
+		(at 566.4200000000001 195.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6259e8eb-df9a-4fcf-b6f5-3c163fe80e37")
 	)
 	(no_connect
 		(at 566.4200000000001 198.12)
@@ -29501,6 +29507,165 @@
 			(justify left bottom)
 		)
 		(uuid "ca1bb106-7250-4ea8-82c6-5071353a4d7f")
+	)
+
+	(symbol
+		(lib_id "Device:R")
+		(at 756.92 327.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cc89d422-7150-4371-9263-fc08c5070ab3")
+		(property "Reference" "R41"
+			(at 760.73 327.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "1k"
+			(at 760.73 328.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 755.142 327.66 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 756.92 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Resistor"
+			(at 756.92 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "LCSC" "C21190"
+			(at 756.92 327.66 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "MPN" "0603WAF1001T5E"
+			(at 756.92 327.66 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "485c5ed6-9661-4c43-9248-f0454193df65"))
+		(pin "2" (uuid "235fc6f7-f47f-4c17-a059-333611477d82"))
+		(instances
+			(project "fw_phy_integrated"
+				(path "/6e52782c-5631-4edb-bcf9-3e326d09f3ce"
+					(reference "R41")
+					(unit 1)
+				)
+			)
+			(project "fw_phy_rev2"
+				(path "/6e52782c-5631-4edb-bcf9-3e326d09f3ce"
+					(reference "R41")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 777.24 327.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "80fc175f-c1e7-4144-a6f4-bca2227628d5")
+		(property "Reference" "D5"
+			(at 777.24 325.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "LED_RED"
+			(at 777.24 323.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 777.24 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 777.24 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Light emitting diode"
+			(at 777.24 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "LCSC" "C2286"
+			(at 777.24 327.66 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "MPN" "KT-0603R"
+			(at 777.24 327.66 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "2c02fdb6-2d11-44fa-b2d9-cdab7d2fd17c"))
+		(pin "2" (uuid "f8463441-a37e-44ad-b86e-778cad7e758f"))
+		(instances
+			(project "fw_phy_integrated"
+				(path "/6e52782c-5631-4edb-bcf9-3e326d09f3ce"
+					(reference "D5")
+					(unit 1)
+				)
+			)
+			(project "fw_phy_rev2"
+				(path "/6e52782c-5631-4edb-bcf9-3e326d09f3ce"
+					(reference "D5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "FPGA_ACT2"
+		(at 756.92 323.85 90)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "28d22fea-1304-4da1-8a7c-d853fe2e4449")
+	)
+	(label "LED_FPGA_ACT2_A"
+		(at 756.92 331.47 270)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "5f67e55f-8d85-480b-a95f-7bedfeda390e")
+	)
+	(label "GND"
+		(at 773.43 327.66 180)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "5b1874bc-478e-4d55-b666-dcf22223808b")
+	)
+	(label "LED_FPGA_ACT2_A"
+		(at 781.05 327.66 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "916a647a-baef-4aa8-b7cf-595ab988b3ae")
 	)
 	(sheet_instances
 		(path "/"

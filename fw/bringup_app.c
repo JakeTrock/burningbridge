@@ -430,6 +430,20 @@ static uint8_t csr_read_quadlet(uint16_t off_hi, uint32_t off_lo, uint32_t *val_
     }
 }
 
+static void update_1394_port_io_led_mask(void) {
+    // TSB41AB2 Reg 7 selects Port 0 (J1 = 1394 1) or Port 1 (J2 = 1394 2);
+    // Reg 8 bit 2 (Con) / bit 5..4 (BStat != 11) indicates active peer connection on that port.
+    uint8_t mask = 0;
+    for (uint8_t p = 0; p < 2; ++p) {
+        uint8_t r8 = 0;
+        fpga_phy_reg_write(7, p);
+        if (fpga_phy_reg_read(8, &r8) == 0 && (r8 & 0x04U) != 0) {
+            mask |= (uint8_t)(1U << p);
+        }
+    }
+    fpga_csr_cmd((uint8_t)(0xF0U | (mask ? mask : 0x03U)));
+}
+
 static void sync_1394_bus_reset_state(void) {
     fpga_csr_cmd(0xE5U); // Clear bus_rst_latched
     uint8_t r0 = 0;
@@ -447,6 +461,7 @@ static void sync_1394_bus_reset_state(void) {
     g_irm_ch_lo = 0xFFFFFFFFUL;
     g_bus_reset_cnt++;
 
+    update_1394_port_io_led_mask();
     fpga_csr_cmd(0x33U); // Enable hardware ImmReq Auto-Ack
     fpga_csr_cmd(g_is_root ? 0xE1U : 0xE0U); // Enable 8 kHz Cycle Master when Root
 }

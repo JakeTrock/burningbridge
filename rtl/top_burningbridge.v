@@ -39,7 +39,8 @@ module top_burningbridge (
 
     // Status & Interrupt
     output wire       fpga_irq,
-    output wire       fpga_act
+    output wire       fpga_act,
+    output wire       fpga_act2
 );
     // Internal power-on reset generator (16 clocks after configuration)
     reg [3:0] por_cnt = 4'd0;
@@ -134,30 +135,44 @@ module top_burningbridge (
     wire [15:0] local_node_id;
     wire        auto_ack_en;
     wire        phy_rst_req;
+    wire [1:0]  port_io_mask;
 
     wire        fpga_irq_raw;
-    reg         fpga_irq_r = 1'b0;
-    reg         fpga_act_r = 1'b0;
-    reg [21:0]  act_cnt    = 22'd0;
-    wire        pkt_io_act = rx_active | tx_busy;
+    reg         fpga_irq_r  = 1'b0;
+    reg         fpga_act_r  = 1'b0;
+    reg         fpga_act2_r = 1'b0;
+    reg [21:0]  act1_cnt    = 22'd0;
+    reg [21:0]  act2_cnt    = 22'd0;
+    wire        pkt_io_act  = rx_active | tx_busy;
+    wire        p1_io_act   = pkt_io_act & port_io_mask[0];
+    wire        p2_io_act   = pkt_io_act & port_io_mask[1];
     always @(posedge pmod_sclk) begin
         if (!rst_n) begin
-            fpga_irq_r <= 1'b0;
-            fpga_act_r <= 1'b0;
-            act_cnt    <= 22'd0;
+            fpga_irq_r  <= 1'b0;
+            fpga_act_r  <= 1'b0;
+            fpga_act2_r <= 1'b0;
+            act1_cnt    <= 22'd0;
+            act2_cnt    <= 22'd0;
         end else begin
             fpga_irq_r <= fpga_irq_raw;
-            if (act_cnt != 22'd0)
-                act_cnt <= act_cnt - 22'd1;
-            else if (pkt_io_act)
-                act_cnt <= 22'h3F_FFFF; // ~85 ms (~42.7 ms ON / ~42.7 ms OFF @ 49.152 MHz)
-            fpga_act_r <= (act_cnt != 22'd0) ? act_cnt[21] : pkt_io_act;
+            if (act1_cnt != 22'd0)
+                act1_cnt <= act1_cnt - 22'd1;
+            else if (p1_io_act)
+                act1_cnt <= 22'h3F_FFFF;
+            fpga_act_r <= (act1_cnt != 22'd0) ? act1_cnt[21] : p1_io_act;
+
+            if (act2_cnt != 22'd0)
+                act2_cnt <= act2_cnt - 22'd1;
+            else if (p2_io_act)
+                act2_cnt <= 22'h3F_FFFF;
+            fpga_act2_r <= (act2_cnt != 22'd0) ? act2_cnt[21] : p2_io_act;
         end
     end
 
     assign phy_reset_n = rst_n & ~phy_rst_req;
     assign fpga_irq    = fpga_irq_r;
     assign fpga_act    = fpga_act_r;
+    assign fpga_act2   = fpga_act2_r;
 
     phy_link_if u_phy_link (
         .sclk           (pmod_sclk),
@@ -304,6 +319,7 @@ module top_burningbridge (
         .hdv_filter_en    (hdv_filter_en),
         .fifo_clr         (fifo_clr),
         .phy_rst_req      (phy_rst_req),
+        .port_io_mask     (port_io_mask),
         .async_mbox_busy  (async_mbox_busy),
         .lreq_start       (lreq_start),
         .lreq_len         (lreq_len),

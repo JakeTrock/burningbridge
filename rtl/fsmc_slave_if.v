@@ -45,6 +45,7 @@ module fsmc_slave_if (
     output reg         hdv_filter_en,
     output reg         fifo_clr,
     output reg         phy_rst_req,
+    output reg  [1:0]  port_io_mask,
     output wire        async_mbox_busy,
 
     // PHY Register LREQ outputs
@@ -254,6 +255,7 @@ module fsmc_slave_if (
             hdv_filter_en    <= 1'b0;
             fifo_clr         <= 1'b0;
             phy_rst_req      <= 1'b0;
+            port_io_mask     <= 2'b11;
             lreq_start       <= 1'b0;
             lreq_len         <= 5'd0;
             lreq_frame       <= 24'd0;
@@ -497,6 +499,7 @@ module fsmc_slave_if (
                                     default: begin user_tx_spd <= 2'd2; user_tx_pend <= 1'b1; end
                                 endcase
                             end
+                            4'hF: port_io_mask <= wr_cmd_dat[1:0];
                             default: csr_idx <= wr_cmd_dat;
                         endcase
                     end
