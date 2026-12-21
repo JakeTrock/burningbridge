@@ -1,0 +1,4 @@
+# Unprivileged access to BurningBridge IEEE 1394a -> USB 2.0 High-Speed Bridge (1a86:fe0c)
+# Install: sudo cp 99-burningbridge.rules /etc/udev/rules.d/ && sudo udevadm control --reload-rules && sudo udevadm trigger
+SUBSYSTEM=="usb", ATTR{idVendor}=="1a86", ATTR{idProduct}=="fe0c", MODE="0660", GROUP="video", TAG+="uaccess"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="fe0c", MODE="0660", GROUP="video", TAG+="uaccess", SYMLINK+="burningbridge%n"
