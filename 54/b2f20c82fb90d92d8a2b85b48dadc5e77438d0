@@ -1,0 +1,39 @@
+Makefile
+  s_4fb1c7dcb69452::t_8c830732814467 80-85
+  s_4fb1c7dcb69452::t_6866a5f8d287fc 18
+linux/Makefile
+  s_4fb1c7dcb69452::t_ff50569de3251b 1-54
+linux/src/main.cpp
+  s_4fb1c7dcb69452::t_1fae4b7a11794e 1-204
+linux/include/bb_core.hpp
+  s_4fb1c7dcb69452::t_534d258fa9914b 1-1019
+linux/src/bb_transport_linux.hpp
+  s_4fb1c7dcb69452::t_befdea8b188aad 1-16
+linux/tests/test_linux_driver.cpp
+  s_4fb1c7dcb69452::t_f1a2d2b3f8ac0b 1-318
+linux/src/bb_transport_linux.cpp
+  s_4fb1c7dcb69452::t_d1d58ff39f31ed 1-268
+linux/udev/99-burningbridge.rules
+  s_4fb1c7dcb69452::t_550006d13e3e6e 1-4
+linux/src/bb_ffmpeg_v4l2.cpp
+  s_4fb1c7dcb69452::t_fce7166091ed89 1-65,67-221
+  s_4fb1c7dcb69452::t_9ab5c2acce9371 66
+linux/src/bb_ffmpeg_v4l2.hpp
+  s_4fb1c7dcb69452::t_cba12d51f66010 1-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "54b2f20c82fb90d92d8a2b85b48dadc5e77438d0",
+  "prompts": {},
+  "sessions": {
+    "s_4fb1c7dcb69452": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dfdb09260ffeSNFoXgMUhXTB0g",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "JakeTrock <17764452+JakeTrock@users.noreply.github.com>"
+    }
+  }
+}
