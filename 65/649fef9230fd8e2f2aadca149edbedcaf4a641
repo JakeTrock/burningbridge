@@ -1,0 +1,68 @@
+macos/Driver/BurningBridgeUserClient.iig
+  s_4fb1c7dcb69452::t_b70aa165be13e5 1-30
+macos/Driver/BurningBridgeDriver.entitlements
+  s_4fb1c7dcb69452::t_0223442159406b 1-21
+macos/Driver/BurningBridgeUSBDriver.cpp
+  s_4fb1c7dcb69452::t_ebc7f3a4d85210 186
+  s_4fb1c7dcb69452::t_c644da50ee24bb 202
+  s_4fb1c7dcb69452::t_f67a8c4a64e2e7 1-185,187-201,203-301
+macos/Core/BBBridgeC.h
+  s_4fb1c7dcb69452::t_ac81ef5c4bf06d 1-6
+macos/Core/BBTransport.swift
+  s_4fb1c7dcb69452::t_e9c3eac94dd83e 1-240
+macos/Shared/BBSharedRing.h
+  s_4fb1c7dcb69452::t_934eadde64a07d 1-45,47-137
+  s_4fb1c7dcb69452::t_55398c923ca923 46
+macos/Driver/BurningBridgeUserClient.cpp
+  s_4fb1c7dcb69452::t_0f3804ca224f4c 1-123
+macos/Driver/Info.plist
+  s_4fb1c7dcb69452::t_d84223772285fc 1-55
+macos/Driver/BurningBridgeUSBDriver.iig
+  s_4fb1c7dcb69452::t_136ba98bcb4a0c 1-38
+macos/CameraExtension/BBCameraProvider.swift
+  s_4fb1c7dcb69452::t_47b4e956af8444 1-300
+macos/CameraExtension/Info.plist
+  s_4fb1c7dcb69452::t_ccdf1cec9ce9e2 1-31
+macos/CameraExtension/BurningBridgeCamera.entitlements
+  s_4fb1c7dcb69452::t_36e73b26d7d6fc 1-16
+macos/App/BurningBridgeApp.swift
+  s_4fb1c7dcb69452::t_323890e5ec6aad 1-236
+macos/Tests/run_tests.swift
+  s_4fb1c7dcb69452::t_9ec1871c911630 28
+  s_4fb1c7dcb69452::t_b66c38de0e1cc1 1-27,29-320,336
+  s_4fb1c7dcb69452::t_251dea002d36df 321-335
+macos/Core/BBVideoDecoder.swift
+  s_4fb1c7dcb69452::t_53eb431bd1e949 1-9,14-29,37-40,78-283
+  s_4fb1c7dcb69452::t_e86c25d4a7cea6 10-13,30-36,41-77
+macos/Core/BBIEC61883Demux.swift
+  s_4fb1c7dcb69452::t_b95b4494d53fc9 1-423
+Makefile
+  s_4fb1c7dcb69452::t_65656fd819b9de 18
+  s_4fb1c7dcb69452::t_313f89730e54e8 80-85
+macos/Makefile
+  s_4fb1c7dcb69452::t_0d4f4879e5a4b3 1-123
+macos/Core/BBProtocol.swift
+  s_4fb1c7dcb69452::t_53d39a1b0519a1 1-582
+macos/App/BurningBridgeApp.entitlements
+  s_4fb1c7dcb69452::t_67961f9673cef1 1-12
+macos/App/Info.plist
+  s_4fb1c7dcb69452::t_4f74cfe62acaf7 1-30
+macos/CameraExtension/main.swift
+  s_4fb1c7dcb69452::t_832ff0df83d8fd 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "65649fef9230fd8e2f2aadca149edbedcaf4a641",
+  "prompts": {},
+  "sessions": {
+    "s_4fb1c7dcb69452": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dfdb09260ffeSNFoXgMUhXTB0g",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "JakeTrock <17764452+JakeTrock@users.noreply.github.com>"
+    }
+  }
+}
