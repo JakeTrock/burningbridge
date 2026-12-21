@@ -1,0 +1,45 @@
+windows/src/bb_mf_decoder.hpp
+  s_4fb1c7dcb69452::t_d8b3d2f95232eb 1-67
+windows/include/bb_core.hpp
+  s_4fb1c7dcb69452::t_b7b7c9d43f638a 1-1049
+windows/src/bb_vcam_source.hpp
+  s_4fb1c7dcb69452::t_65e1e46f43ec80 1-17
+windows/tests/test_windows_core.cpp
+  s_4fb1c7dcb69452::t_0612c5b69d5224 1-344
+windows/inf/burningbridge_winusb.inf
+  s_4fb1c7dcb69452::t_a066d733085a53 1-50
+windows/src/bb_transport_win32.hpp
+  s_4fb1c7dcb69452::t_003fd61fc4cf79 1-19
+windows/src/main_win32.cpp
+  s_4fb1c7dcb69452::t_a5ef0d362cb4f4 1-228
+windows/src/bb_mf_decoder.cpp
+  s_4fb1c7dcb69452::t_c1958da5562685 1-242
+windows/src/bb_transport_win32.cpp
+  s_4fb1c7dcb69452::t_e0ff3e337f5417 1-359
+windows/src/bb_vcam_source.cpp
+  s_4fb1c7dcb69452::t_87852281b25bdb 1-525
+windows/src/bb_vcam_dll.def
+  s_4fb1c7dcb69452::t_3f1970cbc2b37a 1-6
+windows/CMakeLists.txt
+  s_4fb1c7dcb69452::t_c776f3d5e2f02a 1-33
+windows/Makefile
+  s_4fb1c7dcb69452::t_718acbbec53f30 1-20
+Makefile
+  s_4fb1c7dcb69452::t_5534450ce2fe2e 18,80-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ea777e41ee4e29e3fbb4479cf2ba649aca6da196",
+  "prompts": {},
+  "sessions": {
+    "s_4fb1c7dcb69452": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dfdb09260ffeSNFoXgMUhXTB0g",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "JakeTrock <17764452+JakeTrock@users.noreply.github.com>"
+    }
+  }
+}
